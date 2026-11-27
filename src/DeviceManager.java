@@ -19,7 +19,7 @@ public class DeviceManager {
                 .findFirst()
                 .orElse(null);
     }
-
+// коммент для проверки правильно ли я склонил репо
     public void showAllDevices() {
         if (devices.isEmpty()) {
             System.out.println("Список устройств пуст.");
