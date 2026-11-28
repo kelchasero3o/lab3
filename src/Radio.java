@@ -29,24 +29,27 @@ public class Radio extends CommunicationDevice {
     }
 
     // Сеттеры с ВАЛИДАЦИЕЙ
-    public void setFrequency(double frequency) {
+    public boolean setFrequency(double frequency) {
         if (frequency >= 87.5 && frequency <= 108.0) {
             this.frequency = frequency;
-        } else {
-            System.out.println("Ошибка: частота должна быть в диапазоне 87.5 - 108.0 МГц! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: частота должна быть в диапазоне 87.5 - 108.0 МГц! Значение не изменено.");
+        return false;
     }
 
-    public void setVolumeLevel(int volumeLevel) {
+    public boolean setVolumeLevel(int volumeLevel) {
         if (volumeLevel >= 0 && volumeLevel <= 100) {
             this.volumeLevel = volumeLevel;
-        } else {
-            System.out.println("Ошибка: громкость должна быть от 0 до 100! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: громкость должна быть от 0 до 100! Значение не изменено.");
+        return false;
     }
 
-    public void setHasAntenna(boolean hasAntenna) {
+    public boolean setHasAntenna(boolean hasAntenna) {
         this.hasAntenna = hasAntenna;
+        return true;
     }
 
     @Override

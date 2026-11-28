@@ -27,28 +27,31 @@ public class Smartphone extends CommunicationDevice {
     }
 
     // Сеттеры с ВАЛИДАЦИЕЙ (используются при чтении из файла)
-    public void setBatteryLevel(int batteryLevel) {
+    public boolean setBatteryLevel(int batteryLevel) {
         if (batteryLevel >= 0 && batteryLevel <= 100) {
             this.batteryLevel = batteryLevel;
-        } else {
-            System.out.println("Ошибка: заряд должен быть от 0 до 100! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: заряд должен быть от 0 до 100! Значение не изменено.");
+        return false;
     }
 
-    public void setScreenSize(double screenSize) {
+    public boolean setScreenSize(double screenSize) {
         if (screenSize > 0 && screenSize <= 15.0) {
             this.screenSize = screenSize;
-        } else {
-            System.out.println("Ошибка: размер экрана должен быть от 1 до 15 дюймов! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: размер экрана должен быть от 1 до 15 дюймов! Значение не изменено.");
+        return false;
     }
 
-    public void setOsVersion(String osVersion) {
+    public boolean setOsVersion(String osVersion) {
         if (osVersion != null && !osVersion.isBlank()) {
             this.osVersion = osVersion;
-        } else {
-            System.out.println("Ошибка: версия ОС не может быть пустой! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: версия ОС не может быть пустой! Значение не изменено.");
+        return false;
     }
 
     @Override

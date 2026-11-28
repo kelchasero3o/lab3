@@ -28,24 +28,27 @@ public class SatellitePhone extends CommunicationDevice {
     }
 
     // Сеттеры с ВАЛИДАЦИЕЙ
-    public void setSatelliteNetwork(String satelliteNetwork) {
+    public boolean setSatelliteNetwork(String satelliteNetwork) {
         if (satelliteNetwork != null && !satelliteNetwork.isBlank()) {
             this.satelliteNetwork = satelliteNetwork;
-        } else {
-            System.out.println("Ошибка: название спутниковой сети не может быть пустым! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: название спутниковой сети не может быть пустым! Значение не изменено.");
+        return false;
     }
 
-    public void setSignalStrength(int signalStrength) {
+    public boolean setSignalStrength(int signalStrength) {
         if (signalStrength >= 0 && signalStrength <= 100) {
             this.signalStrength = signalStrength;
-        } else {
-            System.out.println("Ошибка: сила сигнала должна быть от 0 до 100! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: сила сигнала должна быть от 0 до 100! Значение не изменено.");
+        return false;
     }
 
-    public void setIsRoaming(boolean isRoaming) {
+    public boolean setIsRoaming(boolean isRoaming) {
         this.isRoaming = isRoaming;
+        return true;
     }
 
     @Override

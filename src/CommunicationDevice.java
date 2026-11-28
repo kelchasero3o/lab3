@@ -36,22 +36,24 @@ public abstract class CommunicationDevice {
     public String getId() { return id; }
     public String getManufacturer() { return manufacturer; }
 
-    public void setManufacturer(String manufacturer) {
+    public boolean setManufacturer(String manufacturer) {
         if (manufacturer != null && !manufacturer.isBlank()) {
             this.manufacturer = manufacturer;
-        } else {
-            System.out.println("Ошибка: производитель не может быть пустым! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: производитель не может быть пустым! Значение не изменено.");
+        return false;
     }
 
     public String getModel() { return model; }
 
-    public void setModel(String model) {
+    public boolean setModel(String model) {
         if (model != null && !model.isBlank()) {
             this.model = model;
-        } else {
-            System.out.println("Ошибка: модель не может быть пустой! Значение не изменено.");
+            return true;
         }
+        System.out.println("Ошибка: модель не может быть пустой! Значение не изменено.");
+        return false;
     }
 
     public List<String> getContacts() { return contacts; }
