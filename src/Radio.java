@@ -47,9 +47,8 @@ public class Radio extends CommunicationDevice {
         return false;
     }
 
-    public boolean setHasAntenna(boolean hasAntenna) {
+    public void setHasAntenna(boolean hasAntenna) {
         this.hasAntenna = hasAntenna;
-        return true;
     }
 
     @Override

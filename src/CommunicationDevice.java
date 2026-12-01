@@ -8,7 +8,7 @@ public abstract class CommunicationDevice {
     // Свойства из задания (п. 22.2)
     protected String manufacturer;
     protected String model;
-    protected List<String> contacts;
+    protected final List<String> contacts;
     protected boolean isConnected;
     protected boolean isPowerOn;
 

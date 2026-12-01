@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.DoublePredicate;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
@@ -129,7 +130,7 @@ public class DeviceFileReader {
             advance(props.containsKey("ScreenSize")
                     && applyDouble(label, "ScreenSize", props.get("ScreenSize"), sm::setScreenSize));
             advance(props.containsKey("OsVersion")
-                    && applyString(label, "OsVersion", props.get("OsVersion"), sm::setOsVersion));
+                    && applyString(props.get("OsVersion"), sm::setOsVersion));
 
             device = sm;
         } else if (type.equalsIgnoreCase("Radio")) {
@@ -149,7 +150,7 @@ public class DeviceFileReader {
             knownKeys.addAll(Set.of("SatelliteNetwork", "SignalStrength", "IsRoaming"));
 
             advance(props.containsKey("SatelliteNetwork")
-                    && applyString(label, "SatelliteNetwork", props.get("SatelliteNetwork"), sp::setSatelliteNetwork));
+                    && applyString(props.get("SatelliteNetwork"), sp::setSatelliteNetwork));
             advance(props.containsKey("SignalStrength")
                     && applyInt(label, "SignalStrength", props.get("SignalStrength"), sp::setSignalStrength));
             advance(props.containsKey("IsRoaming")
@@ -161,8 +162,9 @@ public class DeviceFileReader {
         }
 
         if (device != null) {
-            advance(man != null && !man.isBlank());
-            advance(mod != null && !mod.isBlank());
+            // Применяем через сеттеры: fieldsRead увеличится только если значение реально установилось
+            advance(man != null && !man.isBlank() && device.setManufacturer(man));
+            advance(mod != null && !mod.isBlank() && device.setModel(mod));
 
             for (String key : props.keySet()) {
                 if (!knownKeys.contains(key)) {
@@ -177,13 +179,12 @@ public class DeviceFileReader {
     }
 
     // Считает поле прочитанным только если значение реально применилось.
-    private boolean advance(boolean ok) {
+    private void advance(boolean ok) {
         if (ok) {
             fieldsRead++;
         } else {
             fieldsMissing++;
         }
-        return ok;
     }
 
     private boolean applyInt(String label, String key, String raw, IntPredicate setter) {
@@ -207,18 +208,19 @@ public class DeviceFileReader {
         return setter.test(value);
     }
 
-    private boolean applyString(String label, String key, String raw, Predicate<String> setter) {
+    private boolean applyString(String raw, Predicate<String> setter) {
         return setter.test(raw);
     }
 
-    private boolean applyBoolean(String label, String key, String raw, Predicate<Boolean> setter) {
+    private boolean applyBoolean(String label, String key, String raw, Consumer<Boolean> setter) {
         Boolean value = parseBooleanSafe(raw);
         if (value == null) {
             System.out.println("Предупреждение: " + label + ", поле " + key
                     + " — ожидалось true/false: \"" + raw + "\"");
             return false;
         }
-        return setter.test(value);
+        setter.accept(value);
+        return true;
     }
 
     private Integer parseIntSafe(String raw) {

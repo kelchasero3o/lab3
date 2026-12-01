@@ -46,9 +46,8 @@ public class SatellitePhone extends CommunicationDevice {
         return false;
     }
 
-    public boolean setIsRoaming(boolean isRoaming) {
+    public void setIsRoaming(boolean isRoaming) {
         this.isRoaming = isRoaming;
-        return true;
     }
 
     @Override
